@@ -1,0 +1,24 @@
+# Project workflow block template
+
+Adapt the content below; remove this heading and all `{{...}}` placeholders. Keep the markers for safe later updates. Skill paths should be project-relative when possible; when a host identifier is used, record it accurately and do not claim it is a file path.
+
+<!-- workflow-kit:start -->
+## Manual four-step workflow
+
+For feature work, fixes, improvements, or design work, the user explicitly identifies both the work item and the requested step. A clearly bound item in the conversation counts. Do not infer an item from recency. Complete only the requested step and stop; a PASS, approval of an output, `OK`, or `continue` does not by itself authorize a different step. Resume an interrupted step only under its existing authorization. A direct request for step 4 and a specific plan revision authorizes that revision if prerequisites are valid.
+
+| Step | Selected skill (name and exact path or host ID) | Output |
+|---|---|---|
+| 1 — Analysis | {{STEP_1_SKILL}} | `01-analysis.md` |
+| 2 — Validation | {{STEP_2_SKILL}} | `02-review.md` |
+| 3 — Planning | {{STEP_3_SKILL}} | `03-plan.md` |
+| 4 — Execution and handoff | {{STEP_4_SKILL}} | `04-handoff.md` |
+
+Use only the mapped skill for the requested step; no subagents or auxiliary skills for workflow execution. Read the selected skill and its required inputs, this project's workflow guide and the selected item's status. If a skill is unavailable or its instructions conflict with these rules or higher-priority instructions, report the specific conflict and stop affected work. Do not use this block to override higher-priority instructions.
+
+Use `{{WORK_ROOT}}/<work-slug>/00-status.md` as the current checkpoint. Create outputs only as their steps run. Steps 1–3 write only their own output and status. Step 4 changes only files within the authorized plan and writes handoff/status. Missing, stale, or incompatible prerequisites block the dependent work; do not silently perform another step. Preserve prior evidence and mark dependent outputs stale when a material input changes. Do not change confirmed business decisions or expand scope without user direction.
+
+Use the project's actual conventions and existing contracts. Apply UI, API, data, security, and other concerns when relevant to the work; mark genuinely inapplicable concerns N/A. Preserve existing user changes. Verification permissions: {{VERIFICATION_POLICY}}. Inspect any applicable commands and side effects before running them; distinguish implementation from verified behavior.
+
+Do not automatically stage, commit, push, deploy, publish, or send external messages. Setup or changes to workflow configuration do not authorize feature work. See `{{GUIDE_PATH}}` for input, output, and status contracts.
+<!-- workflow-kit:end -->
