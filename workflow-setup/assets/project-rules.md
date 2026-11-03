@@ -9,10 +9,10 @@ For feature work, fixes, improvements, or design work, the user explicitly ident
 
 | Step | Selected skill (name and exact path or host ID) | Output |
 |---|---|---|
-| 1 — Analysis | {{STEP_1_SKILL}} | `01-analysis.md` |
-| 2 — Validation | {{STEP_2_SKILL}} | `02-review.md` |
-| 3 — Planning | {{STEP_3_SKILL}} | `03-plan.md` |
-| 4 — Execution and handoff | {{STEP_4_SKILL}} | `04-handoff.md` |
+| 1 — Business Analysis | {{STEP_1_SKILL}} | `01-ba.md` |
+| 2 — Requirements & Architecture Validation | {{STEP_2_SKILL}} | `02-review.md` |
+| 3 — Implementation Planning | {{STEP_3_SKILL}} | `03-plan.md` |
+| 4 — Implementation & Handoff | {{STEP_4_SKILL}} | `04-handoff.md` |
 
 Use only the mapped skill for the requested step; no subagents or auxiliary skills for workflow execution. Read the selected skill and its required inputs, this project's workflow guide and the selected item's status. If a skill is unavailable or its instructions conflict with these rules or higher-priority instructions, report the specific conflict and stop affected work. Do not use this block to override higher-priority instructions.
 

@@ -14,7 +14,7 @@ Each work item lives in `{{WORK_ROOT}}/<work-slug>/`. Create `00-status.md` at t
 
 | Step | File | Purpose and prerequisite |
 |---|---|---|
-| 1 | `01-analysis.md` | Problem, scope, relevant stakeholders, decisions, acceptance criteria and open questions. |
+| 1 | `01-ba.md` | Problem, scope, relevant stakeholders, decisions, acceptance criteria and open questions. |
 | 2 | `02-review.md` | Evidence, findings, limitations and PASS or NEEDS_REVISION for the exact analysis revision; analysis must exist. |
 | 3 | `03-plan.md` | Design, ordered tasks, affected artifacts, dependencies and verification; requires a current PASS and resolved material decisions. |
 | 4 | `04-handoff.md` | Actual changes, completed/blocked tasks, evidence, verification limits and remaining actions; requires explicit authorization for a current plan revision. |
