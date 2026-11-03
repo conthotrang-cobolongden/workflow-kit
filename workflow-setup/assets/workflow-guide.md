@@ -21,4 +21,8 @@ Each work item lives in `{{WORK_ROOT}}/<work-slug>/`. Create `00-status.md` at t
 
 Each output records its revision, relevant input revisions and baseline. A material input change makes dependent outputs stale; retain the old evidence and wait for a user-requested step. A PASS does not itself start planning. A plan does not itself authorize execution. Do not silently settle decisions that materially change the user's intent.
 
-Status is the sole current checkpoint. Use the project's status template, record work actually performed, and preserve existing changes. Scope and verification depend on the deliverable and applicable project rules; use N/A where a topic does not apply. Verification policy for this project: {{VERIFICATION_POLICY}}. Report actual checks and avoid claiming behavior that was not verified.
+Status is the sole current checkpoint. Its first four lines record current authorization, effective revision, next action, and blocker, in that order. Use the project's status template, record work actually performed, and preserve existing changes. Long history or evidence may be moved to linked files; keep the current actionable summary in status and preserve the linked records. Supporting files do not become checkpoints.
+
+An optional minimal index may group work items and link to each item's status. It is a navigation aid only: do not record or duplicate state, authorization, revisions, next actions, blockers, or verdicts in it. Read the linked status for current information. Create or update the index when requested or configured for the project; preserve existing entries and groups.
+
+Scope and verification depend on the deliverable and applicable project rules; use N/A where a topic does not apply. Verification policy for this project: {{VERIFICATION_POLICY}}. Report actual checks and avoid claiming behavior that was not verified.

@@ -1,20 +1,21 @@
-# Work item status
+- Current authorization: <requested step and authorized scope, or none>
+- Effective revision: <current output/input revisions and review verdict, or none>
+- Next action: <action and whether a new user command is required>
+- Blocker: <blocker or none>
 
-Use this as a starting point when a work item is explicitly requested; do not create an empty item in advance. Keep current state at the top. Adapt fields to the project and record N/A rather than inventing information.
+Use this template when a work item is explicitly requested; do not create an empty item in advance. Keep these four fields as the first four lines, in this order, and update them at each checkpoint. Record N/A rather than inventing information.
 
 - Work item and scope:
-- Current step and user authorization:
 - State: TODO / IN_PROGRESS / DONE / WAITING_INPUT / BLOCKED
 - Updated and timezone:
-- Output/input revisions and review verdict:
-- Confirmed decisions, sources, open questions:
+- Confirmed decisions, sources and open questions:
 - Workspace baseline and pre-existing changes, if applicable:
 - Completed work and evidence:
-- Pending work, blockers, dependencies and stale outputs:
+- Pending work, dependencies and stale outputs:
 - Changed files or other deliverables:
-- Checks actually performed, results and verification limitations:
-- Next action and whether a new user command is required:
+- Checks performed, results and verification limitations:
+- Linked history or evidence, if any:
 
 ## Checkpoint history
 
-Add concise dated entries for meaningful progress and decisions; keep prior evidence intact.
+Add concise dated entries for meaningful progress and decisions. Long history or evidence may be moved to linked files; preserve it and keep the current checkpoint and actionable summary here. Linked files are supporting records, not separate current checkpoints.
