@@ -32,6 +32,8 @@ For a Git project, capture branch/HEAD and staged/unstaged/untracked baseline be
 
 Header: work item, handoff revision, exact plan/BA/review revisions, date and baseline. Sections:
 
+Exclude secrets, credentials and environment-file contents from the handoff and supporting evidence.
+
 1. Implementation state: COMPLETED, PARTIAL or BLOCKED; state verification limits.
 2. Created/modified files and substantive logic implemented; distinguish existing changes.
 3. T-* and AC-* coverage with evidence pointers; distinguish implemented behavior from verified behavior.

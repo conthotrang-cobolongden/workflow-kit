@@ -15,7 +15,7 @@ Read 00-status.md, current 01-ba.md, 02-review.md and existing plan when revisin
 
 ## Technical design
 
-- Reuse applicable architecture and conventions; inspect the relevant existing artifacts, interfaces, boundaries and consumers before proposing names or files.
+- Reuse applicable architecture and conventions; inspect the relevant existing artifacts, interfaces, boundaries and consumers before proposing names or files. When multiple copies or templates exist, identify the source actually used before selecting target files.
 - Define exact target files (create/modify), responsibilities and UI component tree where relevant; check new paths are unused. Identify integration changes with their owner, prerequisites and authorization status.
 - Specify relevant frontend/backend changes, API method/path/request/response/error contract, data/schema changes, authentication vs authorization, business rules, validation, error mapping and compatibility. For transaction/concurrency/idempotency specify the actual strategy and affected operations, or state N/A with reason.
 - Identify authorization and operational prerequisites for migrations, DB queries or provisioning. Identify manual/external prerequisites rather than hiding them as automatic tasks.

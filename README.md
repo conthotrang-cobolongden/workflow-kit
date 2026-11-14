@@ -2,6 +2,8 @@
 
 A portable, manual four-step workflow for code, design, and other project work. This repository contains an installer, four default specialist skills and templates. No network service or script is required.
 
+The repository's [AGENTS.md](AGENTS.md) defines the shared rules for work on the kit. The setup skill adapts the project rule template for each target project.
+
 ## Use in a new project
 
 1. Obtain this repository from its published source and make the `workflow-setup` skill available to your agent using your host's skill installation method. This draft has not yet been published. Alternatively, ask the agent to read `workflow-setup/SKILL.md` directly where supported.
@@ -26,6 +28,7 @@ Paths are relative to the target project. Setup installs the bundled defaults at
 
 ```text
 workflow-kit/
+├── AGENTS.md
 ├── README.md
 └── workflow-setup/
     ├── SKILL.md
