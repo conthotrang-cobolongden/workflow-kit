@@ -1,52 +1,152 @@
-# Four-step workflow kit
+# Workflow Kit
 
-A portable four-step workflow for code, design, and other project work, with lightweight records for explicitly requested quick changes. This repository contains a setup skill, four default specialist skills and templates. No network service or script is required.
+[English](README.md) · [Tiếng Việt](README.vi.md)
 
-The repository's [AGENTS.md](AGENTS.md) defines the shared rules for work on the kit. The setup skill adapts the project rule template for each target project.
+### Give your AI agent a plan. Give your project a memory.
 
-## Use in a new project
+Workflow Kit is a portable set of agent skills for turning an idea into a reviewed plan, implementing it with clear boundaries, and keeping the context in your project. For smaller changes, it offers a lightweight path that records what happened without running the full workflow.
 
-1. Obtain this repository from its published source and make the `workflow-setup` skill available to your agent using your host's skill installation method. This draft has not yet been published. Alternatively, ask the agent to read `workflow-setup/SKILL.md` directly where supported.
-2. Open the target project, then ask: `Use workflow-setup for this project.` You may explicitly override any skill mapping.
-3. The setup skill inspects the project and the selected skill instructions, resolves missing or conflicting information with you, and installs the project-specific routing and guide. It does not start feature work.
-4. Request a step and an identified piece of work, for example `Run step 1 for feature <name>: <request>`. Step 2 may revise and re-review the BA within its bounded loop; other step transitions require an explicit request. A PASS or `continue` alone does not authorize a transition.
-5. For a quick change, request the change without the four-step workflow. The agent records it in the relevant work item's `quick-changes.md` and updates status, unless you explicitly request no record. A separate change gets its own work item; an ambiguous association needs clarification.
+**Four deliberate steps. One folder per work item. Context that can outlive a chat.**
 
-Skill discovery and when a newly installed skill becomes available depend on the host; opening a new session may be necessary. Project rules guide agents but cannot override higher-priority instructions or guarantee compliance.
+```text
+  IDEA              REVIEW              PLAN              BUILD
+   │                   │                  │                  │
+   ▼                   ▼                  ▼                  ▼
+ Understand   ───►  Challenge   ───►  Prepare   ───►  Implement
+ the problem        and refine         the handoff      and record
+                        ▲
+                        └── revise and review when needed
 
-## Default skills
+  QUICK CHANGE  ────────────────────────────────────►  Record & continue
+```
 
-Paths are relative to the target project. Setup installs the bundled defaults at these paths when absent and checks existing copies before using them.
+> Workflow Kit provides instructions and project artifacts, not a workflow engine. Agent behavior, skill discovery, permissions, and available tools depend on the host and project configuration.
 
-| Step | Skill | Output |
-|---|---|---|
-| 1 — Business Analysis | `workflow-ba` — `.agents/skills/workflow-ba/SKILL.md` | `01-ba.md` |
-| 2 — Requirements & Architecture Validation | `workflow-validate` — `.agents/skills/workflow-validate/SKILL.md` | `02-review.md` |
-| 3 — Implementation Planning | `workflow-plan` — `.agents/skills/workflow-plan/SKILL.md` | `03-plan.md` |
-| 4 — Implementation & Handoff | `workflow-implement` — `.agents/skills/workflow-implement/SKILL.md` | `04-handoff.md` |
+## Why use it?
 
-## Layout
+AI-assisted work can move fast, but important context often gets buried in chat: why a decision was made, which plan was approved, what changed, and what still needs verification. Workflow Kit keeps those details next to the project and makes them available to the next session—or another agent.
+
+- **Plan before implementation.** Separate requirements, review, planning, and execution when the work needs it.
+- **Keep the review loop moving.** Step 2 can revise and re-review resolvable findings without asking you to manually restart step 1.
+- **Stay creative.** Explore product and design directions where they matter, and carry the intent into the plan.
+- **Record the small stuff.** Skip the four steps for an explicitly requested quick change and still leave a concise record.
+- **Hand work over.** Give another agent a plan with the decisions, constraints, source pointers, and acceptance criteria it needs.
+- **Stay in control.** Steps remain explicit, work is sequential by default, and step 4 proposes subagents for your consideration before using them.
+
+## Quick start
+
+Open the project where you want to use the workflow and ask your agent:
+
+```text
+Read workflow-setup/SKILL.md in this repository and set up Workflow Kit
+for the current project:
+
+https://github.com/conthotrang-cobolongden/workflow-kit
+```
+
+The agent needs access to the repository, including the setup skill's bundled assets and skills. If it cannot access the URL, make this repository available locally and point it to [`workflow-setup/SKILL.md`](workflow-setup/SKILL.md). Depending on the host, you can also install `workflow-setup` using its skill installation mechanism and ask the agent to use it.
+
+Setup inspects the project, existing instructions, and selected skills; then it adapts the workflow rules and guide for that project. By default, it installs the four bundled skills in the project's `.agents/skills/` directory when they are absent. It preserves existing instructions and skill copies, and reports conflicts rather than silently replacing them. Setup does not start feature work.
+
+After setup, request the first step for a specific work item:
+
+```text
+Run step 1 for coffee-storefront:
+Create a coffee shop website where customers can browse products and add them to a cart.
+```
+
+Then request each next step when you're ready:
+
+```text
+Run step 2 for coffee-storefront, reviewing the current BA revision.
+Run step 3 for coffee-storefront, based on the current PASS review.
+Run step 4 for coffee-storefront using plan revision 1.
+```
+
+The examples are prompts, not terminal commands. Use the actual revision produced by the preceding step. Skill availability and discovery vary by host; a new session may be needed after installation.
+
+## The workflow
+
+| Step | Focus | Output |
+| --- | --- | --- |
+| **1 · Understand** | Define the problem, scope, relevant decisions, and acceptance criteria. Explore product or design directions when useful. | `01-ba.md` |
+| **2 · Challenge** | Review the analysis against evidence, constraints, and existing architecture. Return `PASS` or `NEEDS_REVISION`. | `02-review.md` |
+| **3 · Plan** | Translate the reviewed requirements into an implementable plan, with responsibilities, tasks, checks, and context for a different agent. | `03-plan.md` |
+| **4 · Build** | Implement the requested plan revision and hand off what changed, what was checked, and what remains. | `04-handoff.md` |
+
+Every step is explicitly requested, with one exception: **step 2 includes a bounded revision loop**. When review findings can be resolved from the request and existing evidence, the agent may revise the BA and review it again, up to two cycles per step 2 request. It preserves prior verdicts, stops when a material decision or evidence is missing, and waits for a step 3 request after a `PASS`.
+
+A `PASS` applies to the recorded BA revision and is not a claim of runtime verification. Material input changes can make dependent outputs stale; their evidence is preserved.
+
+## Your project, your memory
+
+By default, each work item gets its own directory:
+
+```text
+.workflow/
+└── coffee-storefront/
+    ├── 00-status.md      # Current authorization, revisions, next action, blocker
+    ├── 01-ba.md          # Problem, requirements, decisions, acceptance criteria
+    ├── 02-review.md      # Review findings and verdict for a specific BA revision
+    ├── 03-plan.md        # Implementation plan and start-here handoff
+    ├── 04-handoff.md     # Actual work, evidence, checks, and remaining risks
+    └── quick-changes.md  # Concise records for changes outside the four steps
+```
+
+Files are created as needed, not all at once. `00-status.md` is the single current checkpoint; supporting files can hold longer history or evidence. An optional index can link to work items without duplicating their state.
+
+### Quick changes
+
+For a small, clear request, you can explicitly skip the four steps:
+
+```text
+For coffee-storefront, update the product card button spacing.
+Skip the four-step workflow, but record the change.
+```
+
+The agent makes the authorized change and records the request, changed files, checks and results, and remaining risks in `quick-changes.md`. It updates the work item's status and flags outputs that are materially invalidated. A separate change can have its own work item; if the right association is unclear, the agent asks. You can explicitly request no quick-change record.
+
+### Pick up where you left off
+
+```text
+Resume step 4 for coffee-storefront from its status.
+```
+
+The agent reconciles the checkpoint with the actual workspace and resumes only within the existing authorization. The plan's **start-here** section helps a different agent understand the goal, decisions, source links, baseline, tasks, acceptance criteria, and verification constraints. It is a handoff, not a substitute for access to the workspace, tools, or missing conversation.
+
+## Subagents, verification, and boundaries
+
+Workflow Kit defaults to **sequential work**. At step 4, an agent can propose a subagent for a clearly independent task, explaining the expected benefit, likely token and coordination costs, number of agents, and their permissions. It waits for your agreement before dispatching them; if you decline, it continues sequentially. Higher-priority host instructions still apply.
+
+The default setup permits **source and diff review only**. Additional checks require your explicit authorization and must follow project and host rules. The agent reports the checks it actually performed and distinguishes implementation from verified behavior.
+
+The kit does not authorize automatic staging, commits, pushes, deployment, publication, or external messages. It does not infer privacy from `.workflow/` or alter ignore rules for you. Choose how task artifacts are stored and shared, and keep secrets out of them.
+
+## Customization and updates
+
+During setup, you can select different skills for the four steps, choose another work-item location, and set a verification policy compatible with your project and host. Setup compares selected skills with the workflow and reports conflicts rather than assuming it can override them.
+
+Each project has its own configured rules and, by default, its own copies of the bundled skills. **Updating this repository does not automatically update projects already set up.** Re-run setup to inspect an existing installation or change mappings: existing skill copies and work-item history are preserved, differences are reported, and incompatible changes require a decision. Do not assume that re-running setup silently upgrades an existing skill.
+
+## Inside the kit
 
 ```text
 workflow-kit/
-├── AGENTS.md
-├── README.md
+├── AGENTS.md                       # Rules for work on this repository
 └── workflow-setup/
-    ├── SKILL.md
+    ├── SKILL.md                    # Project setup and migration instructions
     ├── assets/
-    │   ├── project-rules.md
-    │   ├── workflow-guide.md
-    │   └── status-template.md
-    ├── workflow-ba/
-    ├── workflow-validate/
-    ├── workflow-plan/
-    └── workflow-implement/
+    │   ├── project-rules.md        # Project routing template
+    │   ├── workflow-guide.md       # Usage and handoff guide template
+    │   └── status-template.md      # Current checkpoint template
+    ├── workflow-ba/                # Step 1: requirements and discovery
+    ├── workflow-validate/          # Step 2: review and revision loop
+    ├── workflow-plan/              # Step 3: implementation planning
+    └── workflow-implement/         # Step 4: implementation and handoff
 ```
 
-Setup installs missing bundled defaults and records their paths. User-selected alternatives stay at their existing locations; setup does not copy or rewrite them. Existing target skills are preserved. Re-run setup to change a mapping, preserving existing workflow artifacts and flagging affected work for review.
+Start with the [setup skill](workflow-setup/SKILL.md), explore the [workflow guide template](workflow-setup/assets/workflow-guide.md), or inspect the individual skill instructions.
 
-## Defaults and choices
+---
 
-The workflow records outputs under `.workflow/<work-slug>/` by default, with `00-status.md`, one output per requested step, and `quick-changes.md` when needed. Each status begins with current authorization, effective revision, next action, and blocker, in that order. Status remains the sole current checkpoint; long history or evidence can live in linked supporting files. The step 3 plan contains a start-here section for a different implementation agent; that agent still needs access to the workspace, relevant tools and current project instructions. Step 4 is sequential by default; a subagent proposal states the bounded work, benefits and expected costs and requires the user's agreement before dispatch, subject to higher-priority instructions. An optional minimal index can group work items and link to their status files without storing state. Choose another location or privacy policy during setup. Do not assume that a leading dot makes files private or Git-ignored. No automatic stage, commit, push, external message, or deployment is authorized. The conservative default permits source and diff review only; additional verification requires the user's stated permission and must fit the host's rules.
-
-The kit is a draft configuration aid. Static inspection does not demonstrate that a particular agent host will discover the skill or obey generated instructions; validate behavior in the target environment.
+**Built for work that deserves both momentum and a paper trail.**
