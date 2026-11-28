@@ -12,6 +12,7 @@ Use this template when a work item is explicitly requested; do not create an emp
 - Workspace baseline and pre-existing changes, if applicable:
 - Completed work and evidence:
 - Pending work, dependencies and stale outputs:
+- Step 2 revision cycles used and reviewed BA revision, when applicable:
 - Changed files or other deliverables:
 - Checks performed, results and verification limitations:
 - Linked history or evidence, if any:

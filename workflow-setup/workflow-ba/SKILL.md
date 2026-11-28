@@ -1,8 +1,8 @@
 ---
 name: workflow-ba
-description: Analyze business requirements only when the user requests step 1 for an identified feature. Produce or revise BA, then stop; do not plan or code.
+description: Analyze or revise business requirements for a requested step 1, or revise BA within an authorized step 2 review loop. Do not plan or code.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Step 1 — Business Analysis
@@ -13,11 +13,12 @@ Follow applicable project instructions and the workflow guide. Use this skill fo
 
 Read the user's request, selected feature's 00-status.md if present, and existing 01-ba.md when revising. Read only relevant conventions, domain decisions and code needed to distinguish current behavior from the proposed change. Source code proves current implementation, not desired business policy.
 
-If the feature or requested step is ambiguous, ask only for that missing scope. Once clear, create the feature folder and status if absent; do not create later outputs. Preserve existing files.
+If the feature or requested step is ambiguous, ask only for that missing scope. Once clear, create the feature folder and status if absent; do not create later outputs. Preserve existing files. For a step 2 loop, read the review findings and apply only revisions authorized by the loop in workflow-validate.
 
 ## Analysis
 
 - State the problem, objective, current vs desired behavior and exclusions. Propose a reasonable solution and explain meaningful alternatives without turning intake into an endless interview.
+- Where the request calls for product or visual design, explore distinct feasible directions, intended user experience and trade-offs; recommend one without inventing preferences or changing confirmed decisions. For straightforward fixes, keep exploration proportional.
 - Identify applicable actors, permissions, ownership, preconditions, business rules and states/transitions. For a server-backed system, specify server-enforced permissions. Include validation, main and alternative flows, failure/retry behavior, boundary inputs, related features and measurable acceptance criteria.
 - For fixes, distinguish reported symptoms, source-backed observations and any permitted runtime reproduction. For changes, describe compatibility with existing consumers/data.
 - Tag facts and decisions CONFIRMED (source/date), PROPOSED (recommendation/rationale) or OPEN (decision needed, options and affected behavior). Never silently settle important permissions, limits, destructive behavior or state transitions. Do not ask requirement questions during investigation or interrupt it with interactive question tools. Finish independent analysis and create/update 01-ba.md before seeking answers; keep dependent decisions OPEN.
@@ -39,8 +40,8 @@ Header: work item, revision, updated time and relevant baseline. Sections:
 6. Decisions DEC-* with status/source; unresolved blockers, recommended choices and dependencies. Prefer numbered lists; use tables sparingly.
 7. Revision history and handoff pointers for step 2.
 
-Do not copy entire old specs. Keep source pointers and load only required sections. On substantive revision increment revision, preserve decision provenance, and mark dependent review/plan/handoff STALE in status; do not edit their verdicts or run those steps.
+Do not copy entire old specs. Keep source pointers and load only required sections. On substantive revision increment revision, preserve decision provenance, and mark dependent review/plan/handoff STALE in status; do not edit old verdicts. A step 2 loop may then review the new revision under its existing authorization.
 
 ## Finish
 
-Self-review for unlabelled assumptions, missing actors/negative cases and unverifiable acceptance. Update 00-status.md with decisions, files read, blockers and next user-command requirement. BA can be complete as a draft with explicit OPEN decisions; it is not validated or approved by that fact. Return output location and critical decisions, then STOP.
+Self-review for unlabelled assumptions, missing actors/negative cases and unverifiable acceptance. Update 00-status.md with decisions, files read, blockers and next action. BA can be complete as a draft with explicit OPEN decisions; it is not validated or approved by that fact. For a standalone step 1, return output location and critical decisions, then stop. In a step 2 loop, return control to the review of the revised BA.
